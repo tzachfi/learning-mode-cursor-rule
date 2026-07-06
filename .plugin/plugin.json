@@ -1,0 +1,20 @@
+{
+  "name": "learning-mode",
+  "version": "1.0.0",
+  "description": "Turn Cursor into a senior engineering mentor — scaffold tasks with TODO(you) markers, escalate hints, and clean up when you're done.",
+  "author": {
+    "name": "Tzach Finkelstein",
+    "url": "https://github.com/tzachfi"
+  },
+  "homepage": "https://github.com/tzachfi/learning-mode-cursor-rule",
+  "repository": "https://github.com/tzachfi/learning-mode-cursor-rule",
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "education",
+    "mentoring",
+    "scaffolding",
+    "cursor",
+    "rules"
+  ]
+}
