@@ -26,6 +26,13 @@ When you want to learn rather than just ship, open Cursor Chat (Cmd/Ctrl + L) an
 Or, use the strict session opener:
 > "Task: Build the user authentication flow. Deliver: scaffold + numbered TODO(you) comments. I'll implement top-to-bottom."
 
+### 💡 Pro Tip: Start With a Plan
+Learning Mode works best when the AI has a clear architectural roadmap to follow. If you are building a complex feature, do not jump straight into code. 
+
+1. Have the AI generate a step-by-step implementation plan first and save it (e.g., `.cursor/plans/auth-plan.md`).
+2. Point the AI to that plan when you open your session: *"Using the auth plan, scaffold Task 1 in learning mode."*
+3. Execute the plan one slice at a time.
+
 See [example-usage.md](./example-usage.md) for a full breakdown of how a session looks.
 
 ## Contributing
