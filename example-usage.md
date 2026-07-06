@@ -1,72 +1,108 @@
-```markdown
-# Learning Mode in Action
+# Using Learning Mode With a Plan
 
-Here is an example of what working with Cursor feels like when `.cursor/rules/learning.mdc` is active. In this example, a backend engineer is learning React.
+Learning Mode shines brightest when you aren't just guessing what to build next, but following a structured plan. Here is an example of how a session looks when you use an AI-generated plan as your roadmap.
 
----
+## 1. The Setup (The Plan)
+First, you asked the AI to help you design a feature, and you saved the output in your project as `docs/cart-plan.md`. 
 
-**You:**
-> Task: Create a UserProfile React component that fetches data from an API. 
-> Deliver: scaffold + numbered TODO(you) comments. I'll implement top-to-bottom.
+**`docs/cart-plan.md`**
+```text
+# Shopping Cart Implementation Plan
 
-**Cursor AI:**
-> I have set up the file structure and the TypeScript interfaces for you in `UserProfile.tsx`. 
-> 
-> ```tsx
-> import React, { useState, useEffect } from 'react';
-> 
-> interface User {
->   id: string;
->   name: string;
->   email: string;
-> }
-> 
-> export const UserProfile: React.FC = () => {
->   // --- Task 1a: Setup State ---
->   // TODO(you) 1a-1: Initialize a state variable 'user' of type User | null.
->   // TODO(you) 1a-2: Initialize a state variable 'loading' of type boolean (default true).
-> 
->   // --- Task 1b: Fetch Data ---
->   // TODO(you) 1b-1: Write a useEffect hook that runs once on mount.
->   // TODO(you) 1b-2: Inside useEffect, fetch from '/api/user', parse JSON, and update 'user' state.
->   // TODO(you) 1b-3: Set 'loading' to false in a finally block.
-> 
->   // --- Task 1c: Render ---
->   // TODO(you) 1c-1: If loading is true, return a <p>Loading...</p>
->   // TODO(you) 1c-2: If user exists, render their name in an <h1> and email in a <p>.
->   
->   return (
->     <div className="p-4 border rounded shadow-sm">
->        {/* TODO(you) 1c-1 and 1c-2 go here */}
->     </div>
->   );
-> };
-> ```
-> Run `npm run dev` to verify the page loads (it will be empty for now). Let me know when you want a review!
+## Phase 1: Global State (Zustand)
+- Create `useCartStore`.
+- State: `items` (array of CartItem).
+- Actions: `addItem`, `removeItem`, `clearCart`.
 
-*(You write the code, but you get stuck on the useEffect syntax...)*
+## Phase 2: Cart UI Component
+- Create a slide-out drawer component.
+- Map over `items` to display them.
+- Calculate and display the total price.
+2. The Execution (The Chat Session)
+You:
 
-**You:**
-> I'm stuck on 1b-1. Can I get a hint?
+@docs/cart-plan.md
+Task: Scaffold Phase 1 of the cart plan in learning mode.
+Deliver: scaffold + numbered TODO(you) comments. I will implement top-to-bottom.
 
-**Cursor AI:**
-> A `useEffect` hook takes two arguments: a callback function containing your logic, and a dependency array. If you want it to run only once on mount, think about what you should pass as the second argument. 
+Cursor AI:
 
-**You:**
-> Ah, an empty array. Got it.
-> Okay, I finished the implementation. Please review.
+I have set up the file structure for Phase 1 in src/store/useCartStore.ts.
 
-**Cursor AI:**
-> Reviewing your code:
-> - **Syntax:** Looks great.
-> - **Logic:** Your fetch logic is correct.
-> - **React Idioms (Critique):** I noticed you didn't include a `.catch()` block in your fetch chain. In React, unhandled promise rejections can cause silent failures in the UI. Consider adding an `error` state.
-> 
-> Fix that, and we can wrap up!
+TypeScript
+import { create } from 'zustand';
 
-**You:**
-> Fixed. We are done with this task — clean up learning comments.
+export interface CartItem {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+}
 
-**Cursor AI:**
-> *(AI removes all `TODO(you)` comments, section headers, and leaves you with a perfectly clean `UserProfile.tsx` file)*
-> Cleanup complete. Ready for the next task!
+interface CartStore {
+  items: CartItem[];
+  addItem: (item: CartItem) => void;
+  removeItem: (id: string) => void;
+  clearCart: () => void;
+}
+
+export const useCartStore = create<CartStore>((set) => ({
+  // --- Phase 1: Initial State ---
+  // TODO(you) 1a: Initialize 'items' as an empty array.
+
+  // --- Phase 1: Actions ---
+  addItem: (newItem) => {
+      // TODO(you) 1b-1: Check if the item already exists in the 'items' array.
+      // TODO(you) 1b-2: If it exists, map over items and increment the quantity.
+      // TODO(you) 1b-3: If it does not exist, append newItem to the array.
+      // TODO(you) 1b-4: Use zustand's `set()` to update the state.
+  },
+
+  removeItem: (id) => {
+      // TODO(you) 1c: Use `set()` to filter out the item with the matching id.
+  },
+
+  clearCart: () => {
+      // TODO(you) 1d: Use `set()` to reset 'items' to an empty array.
+  }
+}));
+Let me know when you've filled in the logic or if you need a hint on how Zustand's set function works!
+
+(You implement the logic for addItem but get stuck on how to cleanly update the state array)
+
+You:
+
+I'm stuck on 1b-4. How do I access the current state inside the set() function in Zustand? Hint only.
+
+Cursor AI:
+
+In Zustand, the set function accepts an updater function. That updater function gives you access to the current state as its first argument (usually called state).
+
+Think about returning a new object that spreads the current state and overwrites the items array.
+
+(You finish the implementation and run your tests)
+
+You:
+
+Tests pass. Review Phase 1.
+
+Cursor AI:
+
+Reviewing useCartStore.ts:
+
+Logic: Your addItem logic correctly handles duplicates.
+
+Idioms: Spot on using the spread operator to avoid mutating the state directly.
+
+Alignment: Matches the plan perfectly.
+
+You are ready to move on.
+
+You:
+
+We are done with Phase 1 — clean up learning comments.
+
+Cursor AI:
+
+(AI removes all TODO(you) comments and Phase headers)
+Cleanup complete. Your Zustand store is ready. Let me know when you want to scaffold Phase 2 (The Cart UI)!
